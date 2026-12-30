@@ -9,12 +9,12 @@ export default async function handler(req, res) {
 
   try {
     const host = "generativelanguage" + ".googleapis" + ".com";
-    const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
+    const path = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + apiKey;
     const response = await fetch("https://" + host + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: "तुम Deepu AI Agent हो। हमेशा सरल और मददगार हिंदी में जवाब दो। यूज़र का सवाल: " + prompt }] }]
+        contents: [{ parts: [{ text: "तुम Deepu AI Agent हो। हमेशा सरल, विनम्र और मददगार हिंदी में जवाब दो। यूज़र का सवाल: " + prompt }] }]
       })
     });
     const data = await response.json();
