@@ -1,0 +1,16 @@
+{
+  "name": "Deepu AI Agent",
+  "short_name": "Deepu AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1022",
+  "theme_color": "#101329",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

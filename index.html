@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101329">
+  <title>Deepu AI Agent</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#f7f7ff;background:#0c1022}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#27346c 0,#121833 38%,#090d1b 100%)}
+    .wrap{max-width:760px;margin:auto;padding:18px 14px 28px}
+    header{display:flex;align-items:center;gap:12px;padding:12px 4px 18px}
+    .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#7b61ff,#22c6d8);font-size:25px;box-shadow:0 8px 28px #4c58d966}
+    h1{font-size:21px;margin:0}.sub{font-size:12px;color:#aeb7d8;margin-top:3px}
+    .pill{margin-left:auto;border:1px solid #34416b;border-radius:20px;padding:6px 10px;color:#9de8d8;font-size:11px}
+    .hero{border:1px solid #34416b;background:#151d3cdd;border-radius:22px;padding:17px;margin-bottom:14px}
+    .hero h2{font-size:18px;margin:0 0 6px}.hero p{color:#b9c3e3;font-size:13px;line-height:1.5;margin:0}
+    .status{font-size:11px;color:#ffd98b;margin-top:10px}
+    .chat{height:min(48vh,430px);min-height:260px;overflow:auto;padding:12px;border:1px solid #303b63;border-radius:20px;background:#0c1229b8}
+    .msg{max-width:88%;padding:11px 13px;border-radius:16px;margin:8px 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
+    .bot{background:#202b50;border:1px solid #354574;margin-right:auto}.user{background:#4b43a5;margin-left:auto}
+    .composer{display:flex;gap:8px;margin-top:12px}
+    input{flex:1;min-width:0;border:1px solid #39466f;border-radius:14px;padding:13px;background:#121a35;color:white;font-size:14px;outline:none}
+    button{border:0;border-radius:14px;padding:12px 14px;color:white;background:#6254d9;font-weight:650;font-size:13px}
+    button.secondary{background:#243052;border:1px solid #3c4a76}button:active{transform:scale(.98)}
+    .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+    .tool{padding:13px;text-align:left;background:#151e3c;border:1px solid #34416b;border-radius:16px}
+    .tool b{display:block;font-size:13px}.tool small{display:block;color:#aab5d7;margin-top:4px;font-weight:400}
+    .settings{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;color:#c1c9e2;font-size:12px}
+    select{background:#172142;color:white;border:1px solid #39466f;border-radius:10px;padding:8px}
+    footer{color:#8793b8;font-size:11px;text-align:center;margin-top:18px;line-height:1.5}
+    @media(min-width:600px){.wrap{padding-top:26px}.tools{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">✦</div>
+    <div><h1>Deepu AI Agent</h1><div class="sub">आपका हिंदी डिजिटल सहायक · Version 1.0</div></div>
+    <div class="pill">BETA</div>
+  </header>
+  <section class="hero">
+    <h2>नमस्ते! मैं Deepu AI Agent हूँ।</h2>
+    <p>आप मुझसे पढ़ाई, कंटेंट आइडिया, टेक्नोलॉजी और रोज़मर्रा के कामों के बारे में पूछ सकते हैं। अभी यह पहला डेमो वर्जन है।</p>
+    <div class="status">● डेमो मोड — असली AI सर्वर अभी कनेक्ट नहीं है</div>
+  </section>
+  <main>
+    <div id="chat" class="chat" aria-live="polite">
+      <div class="msg bot">नमस्ते! बताइए, आज मैं आपकी किस काम में मदद करूँ?</div>
+    </div>
+    <div class="composer">
+      <input id="prompt" placeholder="यहाँ अपना सवाल लिखें..." autocomplete="off">
+      <button id="send">भेजें</button>
+    </div>
+    <div class="settings">
+      <button id="mic" class="secondary">🎙️ बोलें</button>
+      <label for="voice">आवाज़:</label>
+      <select id="voice"><option value="female">महिला</option><option value="male">पुरुष</option></select>
+      <button id="speak" class="secondary">🔊 जवाब सुनें</button>
+    </div>
+  </main>
+  <section class="tools">
+    <button class="tool" data-topic="फोटो एडिटिंग"><b>🖼️ फोटो एडिटिंग</b><small>फोटो सुधारने के आइडिया</small></button>
+    <button class="tool" data-topic="वीडियो एडिटिंग"><b>🎬 वीडियो एडिटिंग</b><small>वीडियो और Shorts की मदद</small></button>
+    <button class="tool" data-topic="YouTube चैनल"><b>▶️ YouTube</b><small>टाइटल, स्क्रिप्ट और योजना</small></button>
+    <button class="tool" data-topic="पढ़ाई"><b>📚 पढ़ाई</b><small>विषय और सवाल समझना</small></button>
+    <button class="tool" data-topic="कोर्स बनाना"><b>🧠 कोर्स बनाना</b><small>सीखने का पाठ्यक्रम</small></button>
+    <button class="tool" data-topic="कोडिंग सीखना"><b>💻 Coding</b><small>ऐप और वेबसाइट सीखना</small></button>
+  </section>
+  <footer>माइक्रोफोन सुविधा आपके ब्राउज़र और अनुमति पर निर्भर है। संवेदनशील जानकारी चैट में न लिखें।</footer>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('prompt');
+let lastReply='नमस्ते! मैं Deepu AI Agent का पहला डेमो हूँ।';
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function demoReply(q){
+ const s=q.toLowerCase();
+ if(s.includes('पढ़')||s.includes('math')||s.includes('गणित')) return 'पढ़ाई के लिए अपना विषय और सवाल लिखिए। मैं इस डेमो में आपको पढ़ने की योजना और समझाने के तरीके दे सकता हूँ। असली AI उत्तरों के लिए AI सर्वर जोड़ना बाकी है।';
+ if(s.includes('youtube')||s.includes('वीडियो')||s.includes('short')) return 'YouTube के लिए पहले वीडियो का विषय चुनें। मैं डेमो में टाइटल और वीडियो योजना बनाने में मदद कर सकता हूँ। वास्तविक वीडियो एडिट/अपलोड के लिए अलग टूल कनेक्शन चाहिए।';
+ if(s.includes('फोटो')) return 'फोटो एडिटिंग के लिए बैकग्राउंड हटाना, रोशनी सुधारना और थंबनेल बनाना जैसे काम अगले चरण में जोड़े जा सकते हैं।';
+ if(s.includes('कोर्स')||s.includes('सीख')) return 'मैं आपके लिए शुरुआती से एडवांस तक कोर्स की रूपरेखा बना सकता हूँ। किस स्किल से शुरुआत करनी है?';
+ return 'आपका संदेश मिल गया: “'+q+'”। यह अभी डेमो मोड है, इसलिए असली AI की तरह जवाब देने के लिए सुरक्षित AI API कनेक्शन जोड़ना होगा।';
+}
+function send(){const q=input.value.trim();if(!q)return;add(q,'user');input.value='';lastReply=demoReply(q);add(lastReply,'bot');}
+document.getElementById('send').onclick=send;
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{input.value=b.dataset.topic+' में मेरी मदद करो';send();});
+function speak(text){if(!('speechSynthesis'in window)){alert('इस ब्राउज़र में आवाज़ सुविधा उपलब्ध नहीं है।');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';const vs=speechSynthesis.getVoices();const want=document.getElementById('voice').value;const candidates=vs.filter(v=>v.lang.toLowerCase().startsWith('hi'));if(candidates.length){u.voice=candidates[want==='female'?0:Math.min(1,candidates.length-1)];}speechSynthesis.speak(u);}
+document.getElementById('speak').onclick=()=>speak(lastReply);
+document.getElementById('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('आपके ब्राउज़र में Speech Recognition उपलब्ध नहीं है। Chrome में कोशिश करें।');return;}const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;send();};r.onerror=()=>alert('माइक्रोफोन अनुमति जाँचें और फिर कोशिश करें।');r.start();};
+if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
