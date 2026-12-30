@@ -13,10 +13,10 @@
     header{display:flex;align-items:center;gap:12px;padding:12px 4px 18px}
     .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#7b61ff,#22c6d8);font-size:25px;box-shadow:0 8px 28px #4c58d966}
     h1{font-size:21px;margin:0}.sub{font-size:12px;color:#aeb7d8;margin-top:3px}
-    .pill{margin-left:auto;border:1px solid #34416b;border-radius:20px;padding:6px 10px;color:#9de8d8;font-size:11px}
+    .pill{margin-left:auto;border:1px solid #2e7d32;background:#1b5e2044;border-radius:20px;padding:6px 10px;color:#81c784;font-size:11px}
     .hero{border:1px solid #34416b;background:#151d3cdd;border-radius:22px;padding:17px;margin-bottom:14px}
     .hero h2{font-size:18px;margin:0 0 6px}.hero p{color:#b9c3e3;font-size:13px;line-height:1.5;margin:0}
-    .status{font-size:11px;color:#ffd98b;margin-top:10px}
+    .status{font-size:11px;color:#81c784;margin-top:10px}
     .chat{height:min(48vh,430px);min-height:260px;overflow:auto;padding:12px;border:1px solid #303b63;border-radius:20px;background:#0c1229b8}
     .msg{max-width:88%;padding:11px 13px;border-radius:16px;margin:8px 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
     .bot{background:#202b50;border:1px solid #354574;margin-right:auto}.user{background:#4b43a5;margin-left:auto}
@@ -37,13 +37,13 @@
 <div class="wrap">
   <header>
     <div class="logo">✦</div>
-    <div><h1>Deepu AI Agent</h1><div class="sub">आपका हिंदी डिजिटल सहायक · Version 1.0</div></div>
-    <div class="pill">BETA</div>
+    <div><h1>Deepu AI Agent</h1><div class="sub">आपका हिंदी डिजिटल सहायक · Live AI</div></div>
+    <div class="pill">ONLINE</div>
   </header>
   <section class="hero">
     <h2>नमस्ते! मैं Deepu AI Agent हूँ।</h2>
-    <p>आप मुझसे पढ़ाई, कंटेंट आइडिया, टेक्नोलॉजी और रोज़मर्रा के कामों के बारे में पूछ सकते हैं। अभी यह पहला डेमो वर्जन है।</p>
-    <div class="status">● डेमो मोड — असली AI सर्वर अभी कनेक्ट नहीं है</div>
+    <p>आप मुझसे पढ़ाई, कंटेंट आइडिया, कोडिंग, YouTube और रोज़मर्रा के किसी भी काम के बारे में पूछ सकते हैं।</p>
+    <div class="status">● लाइव मोड — Gemini AI से जुड़ा हुआ</div>
   </section>
   <main>
     <div id="chat" class="chat" aria-live="polite">
@@ -72,23 +72,35 @@
 </div>
 <script>
 const chat=document.getElementById('chat'), input=document.getElementById('prompt');
-let lastReply='नमस्ते! मैं Deepu AI Agent का पहला डेमो हूँ।';
+let lastReply='नमस्ते! मैं Deepu AI Agent हूँ।';
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
-function demoReply(q){
- const s=q.toLowerCase();
- if(s.includes('पढ़')||s.includes('math')||s.includes('गणित')) return 'पढ़ाई के लिए अपना विषय और सवाल लिखिए। मैं इस डेमो में आपको पढ़ने की योजना और समझाने के तरीके दे सकता हूँ। असली AI उत्तरों के लिए AI सर्वर जोड़ना बाकी है।';
- if(s.includes('youtube')||s.includes('वीडियो')||s.includes('short')) return 'YouTube के लिए पहले वीडियो का विषय चुनें। मैं डेमो में टाइटल और वीडियो योजना बनाने में मदद कर सकता हूँ। वास्तविक वीडियो एडिट/अपलोड के लिए अलग टूल कनेक्शन चाहिए।';
- if(s.includes('फोटो')) return 'फोटो एडिटिंग के लिए बैकग्राउंड हटाना, रोशनी सुधारना और थंबनेल बनाना जैसे काम अगले चरण में जोड़े जा सकते हैं।';
- if(s.includes('कोर्स')||s.includes('सीख')) return 'मैं आपके लिए शुरुआती से एडवांस तक कोर्स की रूपरेखा बना सकता हूँ। किस स्किल से शुरुआत करनी है?';
- return 'आपका संदेश मिल गया: “'+q+'”। यह अभी डेमो मोड है, इसलिए असली AI की तरह जवाब देने के लिए सुरक्षित AI API कनेक्शन जोड़ना होगा।';
+
+async function askAI(q){
+  add('सोच रहा हूँ...', 'bot');
+  const loadingMsg = chat.lastChild;
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ prompt: q })
+    });
+    const data = await res.json();
+    loadingMsg.textContent = data.reply;
+    lastReply = data.reply;
+  } catch(e) {
+    loadingMsg.textContent = 'सर्वर से संपर्क नहीं हो पाया। कृपया इंटरनेट जाँचें।';
+  }
 }
-function send(){const q=input.value.trim();if(!q)return;add(q,'user');input.value='';lastReply=demoReply(q);add(lastReply,'bot');}
+
+function send(){const q=input.value.trim();if(!q)return;add(q,'user');input.value='';askAI(q);}
 document.getElementById('send').onclick=send;
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
 document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{input.value=b.dataset.topic+' में मेरी मदद करो';send();});
+
 function speak(text){if(!('speechSynthesis'in window)){alert('इस ब्राउज़र में आवाज़ सुविधा उपलब्ध नहीं है।');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';const vs=speechSynthesis.getVoices();const want=document.getElementById('voice').value;const candidates=vs.filter(v=>v.lang.toLowerCase().startsWith('hi'));if(candidates.length){u.voice=candidates[want==='female'?0:Math.min(1,candidates.length-1)];}speechSynthesis.speak(u);}
 document.getElementById('speak').onclick=()=>speak(lastReply);
 document.getElementById('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('आपके ब्राउज़र में Speech Recognition उपलब्ध नहीं है। Chrome में कोशिश करें।');return;}const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;send();};r.onerror=()=>alert('माइक्रोफोन अनुमति जाँचें और फिर कोशिश करें।');r.start();};
 if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body></html>
+</body>
+</html>
