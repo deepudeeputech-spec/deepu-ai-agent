@@ -1,1 +1,202 @@
 
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deepu AI Agent</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,sans-serif;background:#0b1021;color:#fff;padding:14px}
+    .wrap{max-width:720px;margin:auto}
+    h1{font-size:20px;margin:0 0 4px}
+    .sub{font-size:12px;color:#81c784;margin-bottom:10px}
+    .modes{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+    .m-btn{background:#182244;color:#cbd5f5;border:1px solid #334373;padding:8px 12px;border-radius:12px;white-space:nowrap;font-size:12px}
+    .m-btn.active{background:#6254d9;color:#fff;border-color:#8b7ff5}
+    .chat{height:50vh;min-height:250px;overflow-y:auto;background:#111833;border:1px solid #2b3966;border-radius:16px;padding:12px;margin:8px 0}
+    .msg{max-width:86%;padding:10px 13px;border-radius:14px;margin:8px 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
+    .bot{background:#1e294d;margin-right:auto}
+    .user{background:#5548c8;margin-left:auto}
+    .msg img{max-width:100%;max-height:200px;border-radius:10px;display:block;margin-bottom:6px}
+    .row{display:flex;gap:8px;margin-top:8px}
+    input[type="text"]{flex:1;padding:12px;border-radius:12px;border:1px solid #38487a;background:#141d3b;color:#fff;font-size:14px}
+    button{padding:11px 14px;border:0;border-radius:12px;background:#6254d9;color:#fff;font-weight:600;font-size:13px}
+    button.sec{background:#1d284d;border:1px solid #38487a}
+    .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .tool{text-align:left;padding:11px;background:#151f40;border:1px solid #314070;border-radius:12px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✦ Deepu AI Agent</h1>
+  <div class="sub" id="status">● लाइव AI मोड चालू</div>
+
+  <div class="modes">
+    <button class="m-btn active" onclick="setMode('general',this)">💬 सामान्य AI</button>
+    <button class="m-btn" onclick="setMode('photo',this)">🎨 फोटो स्टूडियो</button>
+    <button class="m-btn" onclick="setMode('yt5min',this)">🎬 5-मिनट YouTube</button>
+    <button class="m-btn" onclick="setMode('teacher',this)">🎓 AI Teacher</button>
+    <button class="m-btn" onclick="setMode('course',this)">🧠 कोर्स मेकर</button>
+    <button class="m-btn" onclick="setMode('research',this)">🌐 रिसर्च</button>
+  </div>
+
+  <div id="chat" class="chat">
+    <div class="msg bot">नमस्ते! बताइए आज मैं आपकी क्या मदद करूँ?</div>
+  </div>
+
+  <div id="prev" style="display:none;font-size:12px;color:#81c784;margin:4px 0">📷 फोटो चुनी गई <button class="sec" onclick="clearImg()" style="padding:4px 8px">हटाएं</button></div>
+
+  <div class="row">
+    <input type="file" id="file" accept="image/*" hidden onchange="pickImg(event)">
+    <button class="sec" onclick="document.getElementById('file').click()">📷</button>
+    <input type="text" id="inp" placeholder="यहाँ अपना सवाल लिखें..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button onclick="sendMsg()">भेजें</button>
+  </div>
+
+  <div class="row" style="flex-wrap:wrap">
+    <button class="sec" onclick="startMic()">🎙️ बोलें</button>
+    <button class="sec" onclick="speakLast()">🔊 सुनें</button>
+    <button class="sec" onclick="copyLast()">📋 कॉपी</button>
+    <button class="sec" onclick="resetChat()">🔄 नई चैट</button>
+    <button class="sec" onclick="alert('📹 लाइव वीडियो कॉल अगले अपडेट में जुड़ेगा!')">📹 वीडियो कॉल</button>
+  </div>
+
+  <div class="tools">
+    <button class="tool" onclick="quick('yt5min','AI से पैसे कैसे कमाएं')">🎬 5-मिनट YouTube प्लान</button>
+    <button class="tool" onclick="quick('photo','YouTube थंबनेल के लिए फोटो आइडिया दो')">🎨 फोटो स्टूडियो</button>
+    <button class="tool" onclick="quick('teacher','मेडिकल और इंजीनियरिंग के कठिन विषय आसान हिंदी में समझाओ')">🎓 AI Teacher</button>
+    <button class="tool" onclick="quick('course','AI और वीडियो एडिटिंग सीखने का पूरा कोर्स बनाओ')">🧠 कोर्स मेकर</button>
+  </div>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function(regs) {
+    for (var i = 0; i < regs.length; i++) regs[i].unregister();
+  });
+}
+var mode = 'general';
+var historyList = [];
+var imgData = null;
+var lastReply = 'नमस्ते! मैं Deepu AI Agent हूँ।';
+
+function setMode(m, btn) {
+  mode = m;
+  var all = document.querySelectorAll('.m-btn');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('status').textContent = '● सक्रिय मोड: ' + m;
+}
+
+function addMsg(txt, who, imgUrl) {
+  var c = document.getElementById('chat');
+  var d = document.createElement('div');
+  d.className = 'msg ' + who;
+  if (imgUrl) {
+    var im = document.createElement('img');
+    im.src = imgUrl;
+    d.appendChild(im);
+  }
+  var t = document.createElement('div');
+  t.textContent = txt;
+  d.appendChild(t);
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+  return t;
+}
+
+function pickImg(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    var im = new Image();
+    im.onload = function() {
+      var cv = document.createElement('canvas');
+      var sc = Math.min(1, 700 / im.width);
+      cv.width = im.width * sc;
+      cv.height = im.height * sc;
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      var url = cv.toDataURL('image/jpeg', 0.75);
+      imgData = { mimeType: 'image/jpeg', data: url.split(',')[1], url: url };
+      document.getElementById('prev').style.display = 'block';
+    };
+    im.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function clearImg() {
+  imgData = null;
+  document.getElementById('file').value = '';
+  document.getElementById('prev').style.display = 'none';
+}
+
+async function sendMsg() {
+  var inp = document.getElementById('inp');
+  var q = inp.value.trim();
+  if (!q && !imgData) return;
+
+  var sendImg = imgData;
+  addMsg(q || '📷 फोटो भेजी गई', 'user', sendImg ? sendImg.url : null);
+  inp.value = '';
+  clearImg();
+
+  var wait = addMsg('सोच रहा हूँ...', 'bot');
+  historyList.push({ role: 'user', text: q || 'इस फोटो के बारे में बताओ।' });
+  if (historyList.length > 8) historyList = historyList.slice(-8);
+
+  try {
+    var res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ history: historyList, image: sendImg, mode: mode })
+    });
+    var data = await res.json();
+    wait.textContent = data.reply || 'कोई जवाब नहीं मिला।';
+    lastReply = wait.textContent;
+    historyList.push({ role: 'model', text: lastReply });
+  } catch (err) {
+    wait.textContent = 'सर्वर से संपर्क नहीं हो पाया। इंटरनेट या VPN जाँचें।';
+  }
+}
+
+function quick(m, q) {
+  mode = m;
+  document.getElementById('inp').value = q;
+  sendMsg();
+}
+
+function resetChat() {
+  historyList = [];
+  document.getElementById('chat').innerHTML = '<div class="msg bot">नई चैट शुरू! बताइए क्या मदद करूँ?</div>';
+}
+
+function copyLast() {
+  if (navigator.clipboard) navigator.clipboard.writeText(lastReply);
+  alert('जवाब कॉपी हो गया!');
+}
+
+function speakLast() {
+  if (!('speechSynthesis' in window)) return alert('आवाज़ सपोर्ट नहीं है');
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(lastReply);
+  u.lang = 'hi-IN';
+  speechSynthesis.speak(u);
+}
+
+function startMic() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert('Chrome ब्राउज़र में कोशिश करें');
+  var r = new SR();
+  r.lang = 'hi-IN';
+  r.onresult = function(e) {
+    document.getElementById('inp').value = e.results[0][0].transcript;
+    sendMsg();
+  };
+  r.start();
+}
+</script>
+</body>
+</html>
