@@ -149,5 +149,70 @@ document.getElementById('clearImg').onclick=()=>{selectedImage=null;imgInput.val
 imgInput.onchange=e=>{
   const file=e.target.files[0];if(!file)return;
   const reader=new FileReader();
-  reader.onload=ev=>{
-    
+  reader.onload=ev=>     const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      const maxW=800;const scale=Math.min(1,maxW/img.width);
+      canvas.width=img.width*scale;canvas.height=img.height*scale;
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const dataUrl=canvas.toDataURL('image/jpeg',0.8);
+      selectedImage={mimeType:'image/jpeg',data:dataUrl.split(',')[1],url:dataUrl};
+      previewImg.src=dataUrl;previewBox.style.display='flex';
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+async function askAI(q, imgObj){
+  const waitMsg = currentMode==='photo' ? 'फोटो स्टूडियो पर काम चल रहा है...' :
+  currentMode==='yt5min' ? '5 मिनट का वीडियो प्लान और स्क्रिप्ट बन रही है...' :
+  currentMode==='research' ? 'इंटरनेट पर लाइव रिसर्च कर रहा हूँ...' : 'सोच रहा हूँ...';
+  const box = add(waitMsg, 'bot');
+  chatHistory.push({ role: 'user', text: q || 'इस फोटो को समझाइए।' });
+  if(chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ history: chatHistory, image: imgObj, mode: currentMode })
+    });
+    const data = await res.json();
+    box.remove();
+    add(data.reply, 'bot', data.generatedImage || null, !!data.generatedImage);
+    lastReply = data.reply;
+    chatHistory.push({ role: 'model', text: data.reply });
+  } catch(e) {
+    box.lastChild.textContent = 'सर्वर से संपर्क नहीं हो पाया। कृपया इंटरनेट जाँचें।';
+  }
+}
+
+function send(){
+  const q=input.value.trim();
+  if(!q && !selectedImage) return;
+  const imgToSend = selectedImage;
+  add(q || '📷 फोटो भेजी गई', 'user', imgToSend ? imgToSend.url : null, false);
+  input.value='';
+  selectedImage=null;imgInput.value='';previewBox.style.display='none';
+  askAI(q, imgToSend);
+}
+
+document.getElementById('send').onclick=send;
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.getElementById('newChat').onclick=()=>{chatHistory=[];chat.innerHTML='<div class="msg bot">नई बातचीत शुरू हो गई है! बताइए क्या मदद करूँ?</div>';};
+document.getElementById('copyBtn').onclick=()=>{navigator.clipboard.writeText(lastReply);alert('पूरा जवाब कॉपी हो गया है!');};
+
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{
+  setMode(b.dataset.m);
+  input.value=b.dataset.q;
+  send();
+});
+
+function speak(text){if(!('speechSynthesis'in window)){alert('इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';const vs=speechSynthesis.getVoices();const want=document.getElementById('voice').value;const candidates=vs.filter(v=>v.lang.toLowerCase().startsWith('hi'));if(candidates.length){u.voice=candidates[want==='female'?0:Math.min(1,candidates.length-1)];}speechSynthesis.speak(u);}
+document.getElementById('speak').onclick=()=>speak(lastReply);
+document.getElementById('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome में कोशिश करें।');return;}const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;send();};r.onerror=()=>alert('माइक्रोफोन अनुमति जाँचें।');r.start();};
+if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
