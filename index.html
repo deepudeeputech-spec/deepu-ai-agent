@@ -9,48 +9,66 @@
   <style>
     :root{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#f7f7ff;background:#0c1022}
     *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#27346c 0,#121833 38%,#090d1b 100%)}
-    .wrap{max-width:760px;margin:auto;padding:18px 14px 28px}
-    header{display:flex;align-items:center;gap:12px;padding:12px 4px 18px}
-    .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#7b61ff,#22c6d8);font-size:25px;box-shadow:0 8px 28px #4c58d966}
-    h1{font-size:21px;margin:0}.sub{font-size:12px;color:#aeb7d8;margin-top:3px}
-    .pill{margin-left:auto;border:1px solid #2e7d32;background:#1b5e2044;border-radius:20px;padding:6px 10px;color:#81c784;font-size:11px}
-    .hero{border:1px solid #34416b;background:#151d3cdd;border-radius:22px;padding:17px;margin-bottom:14px}
-    .hero h2{font-size:18px;margin:0 0 6px}.hero p{color:#b9c3e3;font-size:13px;line-height:1.5;margin:0}
-    .status{font-size:11px;color:#81c784;margin-top:10px}
-    .chat{height:min(48vh,430px);min-height:260px;overflow:auto;padding:12px;border:1px solid #303b63;border-radius:20px;background:#0c1229b8}
+    .wrap{max-width:780px;margin:auto;padding:16px 14px 28px}
+    header{display:flex;align-items:center;gap:10px;padding:10px 4px 14px}
+    .logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#7b61ff,#22c6d8);font-size:24px;box-shadow:0 8px 28px #4c58d966}
+    h1{font-size:20px;margin:0}.sub{font-size:11px;color:#aeb7d8;margin-top:2px}
+    .header-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
+    .vcall-btn{background:#1b3b48;border:1px solid #29b6f6;color:#81d4fa;padding:6px 10px;border-radius:18px;font-size:11px;font-weight:600}
+    .pill{border:1px solid #2e7d32;background:#1b5e2044;border-radius:18px;padding:6px 9px;color:#81c784;font-size:11px}
+    .hero{border:1px solid #34416b;background:#151d3cdd;border-radius:20px;padding:14px 16px;margin-bottom:12px}
+    .hero h2{font-size:17px;margin:0 0 5px}.hero p{color:#b9c3e3;font-size:12.5px;line-height:1.45;margin:0}
+    .status{font-size:11px;color:#81c784;margin-top:8px}
+    .modes{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+    .modes::-webkit-scrollbar{display:none}
+    .mode-btn{white-space:nowrap;padding:9px 13px;border-radius:14px;border:1px solid #3c4a76;background:#172142;color:#c9d2f0;font-size:12px;font-weight:650}
+    .mode-btn.active{background:linear-gradient(135deg,#6254d9,#1f9fb8);color:white;border-color:#7b61ff}
+    .chat{height:min(46vh,410px);min-height:250px;overflow:auto;padding:12px;border:1px solid #303b63;border-radius:20px;background:#0c1229b8}
     .msg{max-width:88%;padding:11px 13px;border-radius:16px;margin:8px 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
     .bot{background:#202b50;border:1px solid #354574;margin-right:auto}.user{background:#4b43a5;margin-left:auto}
-    .msg img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin-bottom:6px}
+    .msg img{max-width:100%;max-height:220px;border-radius:12px;display:block;margin-bottom:6px}
+    .dl-btn{display:inline-block;margin-top:6px;padding:6px 11px;background:#22c6d8;color:#081226;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none}
     #previewBox{display:none;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;background:#172142;border:1px solid #39466f;border-radius:12px;font-size:12px}
     #previewImg{width:42px;height:42px;object-fit:cover;border-radius:8px}
     .composer{display:flex;gap:8px;margin-top:10px}
     input[type="text"]{flex:1;min-width:0;border:1px solid #39466f;border-radius:14px;padding:13px;background:#121a35;color:white;font-size:14px;outline:none}
     button{border:0;border-radius:14px;padding:12px 14px;color:white;background:#6254d9;font-weight:650;font-size:13px}
     button.secondary{background:#243052;border:1px solid #3c4a76}button:active{transform:scale(.98)}
-    .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
-    .tool{padding:13px;text-align:left;background:#151e3c;border:1px solid #34416b;border-radius:16px}
-    .tool b{display:block;font-size:13px}.tool small{display:block;color:#aab5d7;margin-top:4px;font-weight:400}
-    .settings{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;color:#c1c9e2;font-size:12px}
-    select{background:#172142;color:white;border:1px solid #39466f;border-radius:10px;padding:8px}
-    footer{color:#8793b8;font-size:11px;text-align:center;margin-top:18px;line-height:1.5}
-    @media(min-width:600px){.wrap{padding-top:26px}.tools{grid-template-columns:repeat(3,1fr)}}
+    .settings{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px;color:#c1c9e2;font-size:12px}
+    select{background:#172142;color:white;border:1px solid #39466f;border-radius:10px;padding:7px}
+    .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+    .tool{padding:12px;text-align:left;background:#151e3c;border:1px solid #34416b;border-radius:16px}
+    .tool b{display:block;font-size:12.5px}.tool small{display:block;color:#aab5d7;margin-top:3px;font-weight:400;font-size:11px}
+    footer{color:#8793b8;font-size:11px;text-align:center;margin-top:16px;line-height:1.5}
+    @media(min-width:600px){.wrap{padding-top:24px}.tools{grid-template-columns:repeat(3,1fr)}}
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo">✦</div>
-    <div><h1>Deepu AI Agent</h1><div class="sub">स्मार्ट विज़न + मेमोरी · Pro AI</div></div>
-    <div class="pill">ONLINE</div>
+    <div><h1>Deepu AI Agent</h1><div class="sub">All-in-One हिंदी AI स्टूडियो</div></div>
+    <div class="header-actions">
+      <button id="vcallBtn" class="vcall-btn">📹 वीडियो कॉल</button>
+      <div class="pill">ONLINE</div>
+    </div>
   </header>
   <section class="hero">
     <h2>नमस्ते! मैं Deepu AI Agent हूँ।</h2>
-    <p>अब आप मुझे फोटो भेजकर सवाल पूछ सकते हैं और मैं आपकी पिछली बातें भी याद रखूँगा।</p>
-    <div class="status">● लाइव मोड — फोटो विज़न और चैट मेमोरी चालू</div>
+    <p>फोटो एडिटिंग, 5-मिनट YouTube/FB वीडियो स्क्रिप्ट, पढ़ाई (मेडिकल/इंजीनियरिंग), कोर्स मेकिंग और लाइव इंटरनेट रिसर्च—सब एक जगह।</p>
+    <div class="status" id="modeStatus">● सामान्य AI मोड — हिंदी चैट, फोटो विज़न और मेमोरी चालू</div>
   </section>
+  <div class="modes">
+    <button class="mode-btn active" data-mode="general">💬 सामान्य AI</button>
+    <button class="mode-btn" data-mode="photo">🎨 फोटो स्टूडियो</button>
+    <button class="mode-btn" data-mode="yt5min">🎬 5-मिनट YouTube/FB</button>
+    <button class="mode-btn" data-mode="teacher">🎓 AI Teacher</button>
+    <button class="mode-btn" data-mode="course">🧠 कोर्स मेकर</button>
+    <button class="mode-btn" data-mode="research">🌐 लाइव रिसर्च</button>
+  </div>
   <main>
     <div id="chat" class="chat" aria-live="polite">
-      <div class="msg bot">नमस्ते! कोई सवाल पूछें या 📷 दबाकर कोई फोटो भेजें।</div>
+      <div class="msg bot">नमस्ते! ऊपर से कोई मोड चुनें, 📷 से फोटो भेजें, या बोलकर अपना सवाल पूछें।</div>
     </div>
     <div id="previewBox">
       <img id="previewImg" alt="फोटो">
@@ -60,7 +78,7 @@
     <div class="composer">
       <input type="file" id="imgInput" accept="image/*" hidden>
       <button id="imgBtn" class="secondary" title="फोटो भेजें">📷</button>
-      <input type="text" id="prompt" placeholder="सवाल लिखें या फोटो भेजें..." autocomplete="off">
+      <input type="text" id="prompt" placeholder="यहाँ लिखें या 🎙️ बोलें..." autocomplete="off">
       <button id="send">भेजें</button>
     </div>
     <div class="settings">
@@ -68,16 +86,17 @@
       <label for="voice">आवाज़:</label>
       <select id="voice"><option value="female">महिला</option><option value="male">पुरुष</option></select>
       <button id="speak" class="secondary">🔊 सुनें</button>
+      <button id="copyBtn" class="secondary">📋 कॉपी</button>
       <button id="newChat" class="secondary">🔄 नई चैट</button>
     </div>
   </main>
   <section class="tools">
-    <button class="tool" data-topic="फोटो एडिटिंग"><b>🖼️ फोटो एडिटिंग</b><small>फोटो सुधारने के आइडिया</small></button>
-    <button class="tool" data-topic="वीडियो एडिटिंग"><b>🎬 वीडियो एडिटिंग</b><small>वीडियो और Shorts की मदद</small></button>
-    <button class="tool" data-topic="YouTube चैनल"><b>▶️ YouTube</b><small>टाइटल, स्क्रिप्ट और योजना</small></button>
-    <button class="tool" data-topic="पढ़ाई"><b>📚 पढ़ाई</b><small>विषय और सवाल समझना</small></button>
-    <button class="tool" data-topic="कोर्स बनाना"><b>🧠 कोर्स बनाना</b><small>सीखने का पाठ्यक्रम</small></button>
-    <button class="tool" data-topic="कोडिंग सीखना"><b>💻 Coding</b><small>ऐप और वेबसाइट सीखना</small></button>
+    <button class="tool" data-m="photo" data-q="YouTube थंबनेल के लिए एक आकर्षक AI फोटो बनाओ"><b>🎨 Photo Studio</b><small>AI फोटो बनाना और एडिटिंग</small></button>
+    <button class="tool" data-m="yt5min" data-q="AI से पैसे कैसे कमाएं"><b>🎬 YouTube & FB</b><small>5-मिनट वीडियो स्क्रिप्ट व सीन</small></button>
+    <button class="tool" data-m="teacher" data-q="मेडिकल और इंजीनियरिंग के कठिन विषय आसान हिंदी में समझाओ"><b>🎓 AI Teacher</b><small>पढ़ाई, मेडिकल व इंजीनियरिंग</small></button>
+    <button class="tool" data-m="course" data-q="शुरुआती लोगों के लिए AI और वीडियो एडिटिंग सीखने का पूरा कोर्स बनाओ"><b>🧠 कोर्स मेकर</b><small>अपना कोर्स खुद बनाएं</small></button>
+    <button class="tool" data-m="research" data-q="आज की ताज़ा टेक्नोलॉजी और AI की मुख्य खबरें बताओ"><b>🌐 इंटरनेट रिसर्च</b><small>लाइव सर्च और फैक्ट्स</small></button>
+    <button class="tool" data-m="general" data-q="मुझे नई डिजिटल स्किल्स सीखने का प्लान बताओ"><b>🚀 AI Skill Learning</b><small>नई स्किल्स सीखें</small></button>
   </section>
   <footer>माइक्रोफोन और कैमरा सुविधा आपके ब्राउज़र की अनुमति पर निर्भर है।</footer>
 </div>
@@ -87,14 +106,42 @@ const imgInput=document.getElementById('imgInput'), previewBox=document.getEleme
 let lastReply='नमस्ते! मैं Deepu AI Agent हूँ।';
 let chatHistory=[];
 let selectedImage=null;
+let currentMode='general';
 
-function add(text,who,imgUrl){
+const modeInfo={
+  general:['● सामान्य AI मोड — हिंदी चैट, फोटो विज़न और मेमोरी चालू','कोई भी सवाल पूछें या 📷 से फोटो भेजें...'],
+  photo:['● Photo & Video Studio — फोटो अपलोड कर एडिटिंग लिखें या नई फोटो मांगें','जैसे: इस फोटो का बैकग्राउंड बदल दो / नई फोटो बनाओ...'],
+  yt5min:['● 5-मिनट YouTube/FB डायरेक्टर — पूरे 5 मिनट की स्क्रिप्ट और सीन प्लान','वीडियो का विषय लिखें (जैसे: गाँव में बिज़नेस आइडिया)...'],
+  teacher:['● AI Teacher मोड — स्कूल, मेडिकल और इंजीनियरिंग की पढ़ाई','अपना विषय या प्रश्न लिखें (जैसे: हृदय कैसे काम करता है?)...'],
+  course:['● कोर्स मेकर व स्किल लर्निंग — पूरा पाठ्यक्रम तैयार करें','किस विषय या स्किल का कोर्स बनाना है?'],
+  research:['● लाइव इंटरनेट रिसर्च एजेंट — Google Search से जुड़ी ताज़ा जानकारी','किस विषय पर इंटरनेट रिसर्च करनी है?']
+};
+
+function setMode(m){
+  currentMode=m;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  document.getElementById('modeStatus').textContent=modeInfo[m][0];
+  input.placeholder=modeInfo[m][1];
+}
+document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+document.getElementById('vcallBtn').onclick=()=>{
+  alert('📹 लाइव AI वीडियो कॉल फीचर अगले चरण में जोड़ा जाएगा! अभी आप नीचे "🎙️ बोलें" और "🔊 सुनें" बटन से वॉइस कॉल जैसा अनुभव ले सकते हैं।');
+};
+
+function add(text,who,imgUrl,isGenerated){
   const d=document.createElement('div');
   d.className='msg '+who;
-  if(imgUrl){const im=document.createElement('img');im.src=imgUrl;d.appendChild(im);}
+  if(imgUrl){
+    const im=document.createElement('img');im.src=imgUrl;d.appendChild(im);
+    if(isGenerated){
+      const a=document.createElement('a');a.href=imgUrl;a.download='deepu-ai-photo.png';
+      a.className='dl-btn';a.textContent='⬇️ फोटो डाउनलोड करें';d.appendChild(a);
+    }
+  }
   const t=document.createElement('div');t.textContent=text;d.appendChild(t);
   chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
-  return t;
+  return d;
 }
 
 document.getElementById('imgBtn').onclick=()=>imgInput.click();
@@ -103,60 +150,4 @@ imgInput.onchange=e=>{
   const file=e.target.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=ev=>{
-    const img=new Image();
-    img.onload=()=>{
-      const canvas=document.createElement('canvas');
-      const maxW=800;const scale=Math.min(1,maxW/img.width);
-      canvas.width=img.width*scale;canvas.height=img.height*scale;
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      const dataUrl=canvas.toDataURL('image/jpeg',0.8);
-      selectedImage={mimeType:'image/jpeg',data:dataUrl.split(',')[1],url:dataUrl};
-      previewImg.src=dataUrl;previewBox.style.display='flex';
-    };
-    img.src=ev.target.result;
-  };
-  reader.readAsDataURL(file);
-};
-
-async function askAI(q, imgObj){
-  const loadingText = add('सोच रहा हूँ...', 'bot');
-  chatHistory.push({ role: 'user', text: q || 'इस फोटो के बारे में बताओ।' });
-  if(chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
-
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ history: chatHistory, image: imgObj })
-    });
-    const data = await res.json();
-    loadingText.textContent = data.reply;
-    lastReply = data.reply;
-    chatHistory.push({ role: 'model', text: data.reply });
-  } catch(e) {
-    loadingText.textContent = 'सर्वर से संपर्क नहीं हो पाया। कृपया इंटरनेट जाँचें।';
-  }
-}
-
-function send(){
-  const q=input.value.trim();
-  if(!q && !selectedImage) return;
-  const imgToSend = selectedImage;
-  add(q || '📷 फोटो भेजी गई', 'user', imgToSend ? imgToSend.url : null);
-  input.value='';
-  selectedImage=null;imgInput.value='';previewBox.style.display='none';
-  askAI(q, imgToSend);
-}
-
-document.getElementById('send').onclick=send;
-input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-document.getElementById('newChat').onclick=()=>{chatHistory=[];chat.innerHTML='<div class="msg bot">नई बातचीत शुरू हो गई है! बताइए क्या मदद करूँ?</div>';};
-document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{input.value=b.dataset.topic+' में मेरी मदद करो';send();});
-
-function speak(text){if(!('speechSynthesis'in window)){alert('इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';const vs=speechSynthesis.getVoices();const want=document.getElementById('voice').value;const candidates=vs.filter(v=>v.lang.toLowerCase().startsWith('hi'));if(candidates.length){u.voice=candidates[want==='female'?0:Math.min(1,candidates.length-1)];}speechSynthesis.speak(u);}
-document.getElementById('speak').onclick=()=>speak(lastReply);
-document.getElementById('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome में कोशिश करें।');return;}const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;send();};r.onerror=()=>alert('माइक्रोफोन अनुमति जाँचें।');r.start();};
-if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body>
-</html>
+    
